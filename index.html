@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlowPilot | AI Content Workflow Assistant</title>
+
+    <meta
+        name="description"
+        content="Organise content research and create structured AI-assisted workflows with FlowPilot."
+    >
+
+    <!-- Connect our CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="#" class="logo">
+                FlowPilot<span>.</span>
+            </a>
+
+            <span class="header-label">
+                AI WORKFLOW ASSISTANT
+            </span>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container main-content">
+
+        <!-- INTRODUCTION -->
+        <section class="hero">
+
+            <p class="eyebrow">
+                CONTENT RESEARCH & AUTOMATION
+            </p>
+
+            <h1>
+                Turn your ideas into
+                <span>structured workflows.</span>
+            </h1>
+
+            <p class="hero-description">
+                Organise your content ideas, prepare research instructions
+                and build a smarter content creation process with AI.
+            </p>
+
+        </section>
+
+
+        <!-- CONTENT INPUT FORM -->
+        <section class="workflow-card">
+
+            <div class="section-heading">
+                <span class="step-number">01</span>
+
+                <div>
+                    <h2>Create a content brief</h2>
+
+                    <p>
+                        Tell us what you want to research.
+                    </p>
+                </div>
+            </div>
+
+
+            <form id="contentForm">
+
+                <!-- TOPIC -->
+                <div class="form-group">
+
+                    <label for="topic">
+                        Content topic
+                    </label>
+
+                    <textarea
+                        id="topic"
+                        name="topic"
+                        placeholder="Example: How artificial intelligence is changing education..."
+                        rows="3"
+                        required
+                        maxlength="300"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- AUDIENCE -->
+                <div class="form-group">
+
+                    <label for="audience">
+                        Target audience
+                    </label>
+
+                    <select id="audience" name="audience" required>
+
+                        <option value="">
+                            Select your audience
+                        </option>
+
+                        <option value="Students">
+                            Students
+                        </option>
+
+                        <option value="Professionals">
+                            Professionals
+                        </option>
+
+                        <option value="General audience">
+                            General audience
+                        </option>
+
+                        <option value="Beginners">
+                            Beginners
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- PLATFORM -->
+                <div class="form-group">
+
+                    <label for="platform">
+                        Publishing platform
+                    </label>
+
+                    <select id="platform" name="platform" required>
+
+                        <option value="">
+                            Select a platform
+                        </option>
+
+                        <option value="YouTube">
+                            YouTube
+                        </option>
+
+                        <option value="Instagram">
+                            Instagram
+                        </option>
+
+                        <option value="Blog">
+                            Blog / Website
+                        </option>
+
+                        <option value="LinkedIn">
+                            LinkedIn
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- OBJECTIVE -->
+                <div class="form-group">
+
+                    <label for="objective">
+                        Content objective
+                    </label>
+
+                    <select id="objective" name="objective" required>
+
+                        <option value="">
+                            Select your objective
+                        </option>
+
+                        <option value="Inform and educate">
+                            Inform and educate
+                        </option>
+
+                        <option value="Entertainment">
+                            Entertainment
+                        </option>
+
+                        <option value="Awareness">
+                            Awareness
+                        </option>
+
+                        <option value="Tutorial">
+                            Tutorial / How-to
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit" id="generateBtn">
+
+                    Generate Workflow
+
+                    <span aria-hidden="true">→</span>
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- WORKFLOW OUTPUT -->
+        <section class="workflow-card output-card">
+
+            <div class="section-heading">
+
+                <span class="step-number">02</span>
+
+                <div>
+                    <h2>Workflow output</h2>
+
+                    <p>
+                        Your structured AI research instructions.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="workflowOutput" aria-live="polite">
+
+                <p class="empty-state">
+                    Your generated workflow will appear here
+                    after you submit a content brief.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUALITY CHECK -->
+        <section class="workflow-card">
+
+            <div class="section-heading">
+
+                <span class="step-number">03</span>
+
+                <div>
+                    <h2>Quality verification</h2>
+
+                    <p>
+                        Check your research before using it.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="qualityCheck">
+
+                <p class="empty-state">
+                    Your verification checklist will appear here.
+                </p>
+
+            </div>
+
+<div class="verification-input">
+
+    <h3>Review AI-Generated Research</h3>
+
+    <p>
+        Paste the research response generated by
+        ChatGPT, Gemini or Claude below.
+    </p>
+
+    <textarea
+        id="aiResponse"
+        rows="10"
+        placeholder="Paste your AI-generated research response here..."
+    ></textarea>
+
+    <button type="button" id="analyzeBtn">
+        Analyze Research Quality
+    </button>
+
+    <div id="analysisResult" aria-live="polite"></div>
+
+    <p class="verification-note">
+        Note: These checks identify potential quality issues.
+        They do not independently verify facts or sources.
+    </p>
+
+</div>
+
+<!-- =====================================
+     STEP 6 — EXPORT AND REPORT HISTORY
+====================================== -->
+
+<div class="export-section">
+
+    <h3>Export Your Research Report</h3>
+
+    <p>
+        Download your content brief, AI research response
+        and quality analysis together.
+    </p>
+
+    <div class="export-controls">
+
+        <select id="exportFormat" aria-label="Choose export format">
+            <option value="md">Markdown (.md)</option>
+            <option value="txt">Plain Text (.txt)</option>
+        </select>
+
+        <button type="button" id="downloadReportBtn">
+            Download Report
+        </button>
+
+        <button type="button" id="saveReportBtn">
+            Save Report
+        </button>
+
+    </div>
+
+    <div id="exportMessage" aria-live="polite"></div>
+
+</div>
+
+
+<!-- SAVED REPORT HISTORY -->
+
+<div class="history-section">
+
+    <div class="history-heading">
+
+        <div>
+            <h3>Research History</h3>
+            <p>Your previously saved reports on this browser.</p>
+        </div>
+
+        <button type="button" id="clearHistoryBtn">
+            Clear History
+        </button>
+
+    </div>
+
+<!-- STEP 7 — HISTORY MANAGEMENT CONTROLS -->
+
+<div class="history-controls">
+
+    <input
+        type="search"
+        id="historySearch"
+        placeholder="Search reports by topic..."
+        aria-label="Search saved reports"
+    >
+
+    <select id="historyPlatform" aria-label="Filter by platform">
+        <option value="all">All Platforms</option>
+        <option value="YouTube">YouTube</option>
+        <option value="Instagram">Instagram</option>
+        <option value="Blog">Blog</option>
+        <option value="LinkedIn">LinkedIn</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <select id="historySort" aria-label="Sort saved reports">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+    </select>
+
+</div>
+
+    <div id="reportHistory">
+
+        <p class="history-empty">
+            No saved reports yet. Save a report to see it here.
+        </p>
+
+    </div>
+
+</div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            FlowPilot — Built as an independent learning project.
+        </p>
+
+        <p>
+            AI-assisted workflows with human verification.
+        </p>
+
+    </footer>
+
+
+    <!-- Connect our JavaScript file -->
+    <script src="script.js"></script>
+
+</body>
+</html>
